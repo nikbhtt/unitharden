@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unitharden"
+version = "0.1.0"
+description = "Score systemd service units for sandboxing offline (like systemd-analyze security) and write drop-in fixes"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Nikhil Bhatt"}]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+unitharden = "unitharden.cli:main"
+
+[tool.setuptools]
+packages = ["unitharden"]
