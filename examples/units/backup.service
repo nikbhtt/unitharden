@@ -1,0 +1,15 @@
+[Unit]
+Description=Nightly backup (synthetic example: hardened, then undone by a drop-in)
+
+[Service]
+Type=oneshot
+User=backup
+ExecStart=/usr/local/bin/backup.sh
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/backups
+ProtectHome=read-only
+PrivateTmp=yes
+PrivateDevices=yes
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH
+RestrictAddressFamilies=AF_INET AF_INET6

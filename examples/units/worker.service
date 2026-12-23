@@ -1,0 +1,9 @@
+[Unit]
+Description=Report worker (synthetic example: no sandboxing at all)
+
+[Service]
+ExecStart=/opt/reports/bin/worker --queue reports
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
