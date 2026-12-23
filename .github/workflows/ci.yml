@@ -1,0 +1,25 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      - name: Example units are scored
+        run: |
+          set +e
+          unitharden examples/units --md report.md
+          test $? -eq 1 || exit 1
+          set -e
+          unitharden examples/units/api.service --fail-above 0
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Score the runner's own units (report only)
+        run: unitharden /lib/systemd/system --fail-above 10 --md runner.md && head -40 runner.md
